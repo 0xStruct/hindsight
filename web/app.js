@@ -38,7 +38,7 @@ const highlights = {
     hybrid:
       'Withhold bonuses when patrol coverage falls. Compare GPS records and reports on either side of the maturity threshold.',
     expanded:
-      'Protect the complaints budget. Fund mature reserves according to need and performance so they have a reason to graduate.',
+      'Protect the complaints budget. Use a published formula based on need and performance to adjust grants at maturity.',
   },
   connections: {
     full: 'Pay only for connections above a baseline. Cap household fees after testing affordability and offer a recoverable advance.',
@@ -98,7 +98,7 @@ function chart() {
  <span class="pill">${parks ? icon('fall') + '50%' : '3 months'}</span></div>
  ${
    parks
-     ? `<svg role="img" aria-label="Reported violations fell from 40 in year one to 20 in year two. The line connects two observations." viewBox="0 0 440 170" class="plot">
+     ? `<svg role="img" aria-label="In this fictional example, reported violations fall from 40 in year one to 20 in year two." viewBox="0 0 440 170" class="plot">
  <defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#60987a" stop-opacity=".32"/><stop offset="1" stop-color="#b6d4ac" stop-opacity=".09"/></linearGradient></defs>
  <g stroke="#d7dfd7" stroke-dasharray="4 4">${[32, 58, 84, 110].map((y) => `<path d="M32 ${y}H430"/>`).join('')}</g>
  <path d="M32 136H430" stroke="#c4cec6"/>
@@ -126,8 +126,8 @@ function renderCase() {
     ? 'Would you pay<br>the <em>bonus?</em>'
     : 'When should<br>utilities <em>get paid?</em>'
   $('subtitle').textContent = parks
-    ? 'Reported violations fell by half in one year.'
-    : 'A utility must cover the costs before it gets paid.'
+    ? 'In this example, reported violations fell from 40 to 20.'
+    : 'In this example, a utility covers costs before it gets paid.'
   $('chart').innerHTML = chart()
   $('yes').innerHTML =
     icon('check') + (parks ? 'Pay the bonus' : 'Approve rule')
@@ -263,7 +263,8 @@ function sources(r) {
     })
     .join('')
 }
-function caution() {
+function caution(review = current()) {
+  if (review !== current()) return ''
   if (live)
     return '<p class="notice">Live output. The text check only looks for a matching fragment under the cited ID. These findings have not been checked against the original reports.</p>'
   if (key === 'parks' && method === 'full')
@@ -281,7 +282,7 @@ function clause(r, original, prior = 'Original proposal') {
  <div><h3 class="kicker">Savant’s revision</h3><p>${esc(r.replacement_clause)}</p></div></div>
  <details class="challenge"><summary>What could still go wrong?</summary>
  <div class="kicker">Self-critique · Same response</div><p>${esc(r.challenge)}</p>
- ${caution()}<p class="fine"><b>Uncertainty</b> · ${esc(r.uncertainty)}</p></details>`
+ ${caution(r)}<p class="fine"><b>Uncertainty</b> · ${esc(r.uncertainty)}</p></details>`
 }
 function decision(r) {
   return `<div class="decision">
@@ -368,7 +369,7 @@ function compare() {
    .join('')}
  <h3>How to read these scores</h3>
  <p class="fine">Token counts include instructions. Times cover successful requests. Hybrid RAG searched with the proposal. Expanded RAG added four hand-written searches informed by known examples.</p>
- <p class="fine">A fresh session of the same model graded anonymous answers once per case. It scored risk, test, evidence, clause and self-critique from 0–2 each. These two cases show no full-context advantage.</p>
+ <p class="fine">A fresh session of the same model graded anonymous answers once per case. It scored risk, test, evidence, clause and self-critique from 0–2 each. Full context scored 9/10 on both proposals. The best retrieval review scored 10/10 on each.</p>
  <p class="fine">${key === 'parks' ? 'Full context lost a point for a wrong project ID. Hybrid lost a point for its funding transition. The follow-up reviewed a different clause and is excluded.' : 'The grader deducted a point from full context for an extraction discrepancy. The Djibouti PDF supports the quotation. We kept the original score.'}</p>`,
     true,
   )
