@@ -95,7 +95,7 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(size))
             snap = self.path == "/api/snap"
             proposal = data["observations"] if snap else data["proposal"]
-            case = "parks" if snap else data["case"]
+            case = data.get("case", "parks") if snap else data["case"]
             if (
                 case not in ("parks", "connections")
                 or not isinstance(proposal, str)
@@ -119,7 +119,7 @@ class Handler(BaseHTTPRequestHandler):
                         "error": "No SubQ key configured. Set SUBQ_API_KEY on the server."
                     },
                 )
-            answer = decide(proposal) if snap else review(case, proposal)
+            answer = decide(proposal, case) if snap else review(case, proposal)
         except (ReviewError, OSError, ValueError, TypeError, KeyError, ImportError):
             if snap:
                 return self.respond(

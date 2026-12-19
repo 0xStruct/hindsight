@@ -14,7 +14,17 @@ Hindsight helps public funding teams test a proposed rule against past World Ban
 
 1. **Pick a case and vote.** In [Protected areas](https://0xstruct.github.io/hindsight/), decide whether to pay a bonus when reports drop. In [Utility connections](https://0xstruct.github.io/hindsight/?case=connections), decide whether payment should wait until a utility verifies three months of service.
 2. **Inspect the evidence and read the rewrite.** In **Sources**, open the cited evaluations. Then open **Revised clause** to see how Savant would change the rule and where its own proposal could still fail.
-3. **Check what the committee can do next.** Open **Snap evidence check** in the parks case. Switch from reported totals to the packet with patrol and community evidence. The first asks for independent records. The second sends the evidence to the committee for review.
+3. **Check what the committee can do next.** Open **Snap evidence check** in either case. Switch between the incomplete and verified packets to see when Snap asks for records and when it refers the evidence to the committee.
+
+## What the replay produces
+
+**Savant’s revised clause.** The parks replay shows the proposed rule beside Savant’s rewrite. Expand **What could still go wrong?** to see the model’s own challenge and the citation audit.
+
+[![Savant’s recorded full-context parks review, showing the proposed clause, the rewrite, and the source correction](docs/savant-review.png)](https://0xstruct.github.io/hindsight/#review)
+
+**Snap’s evidence check.** With only reported totals in the parks case, Snap asks for independent records. In [Utility connections](https://0xstruct.github.io/hindsight/?case=connections#review), it checks the connection baseline, three months of service and household fees before referring a claim for human review.
+
+[![Snap’s recorded decision to request independent records, alongside the evidence checklist and fictional records](docs/snap-evidence-check.png)](https://0xstruct.github.io/hindsight/#review)
 
 ## How Savant and Snap work together
 

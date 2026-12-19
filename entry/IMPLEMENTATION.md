@@ -94,3 +94,5 @@ Use [SubQ Savant 1.4](https://docs.subq.ai/using-the-api/models/) as the applica
 
 - [x] Add Snap 1.3 as a committee evidence check for the parks review. Verify both recorded outcomes and test the live path through the browser and local server.
 - **Verification** · Snap requested independent records for the counts-only packet in 0.917 s. It referred the packet with relevant independent records to a human committee in 0.673 s. All 18 unit tests and desktop and mobile browser walkthroughs passed. [Snap receipts](../web/snap-replays.js).
+
+- **Utility parity** · Added a fresh 2,437,440-token Savant review of the revised utility rule in 160.60 s. Verified its four quoted passages against the source PDFs. Snap requested records for an incomplete utility claim in 0.739 s and referred the verified packet for human review in 0.756 s. The six benchmark reviews and grades remain recorded separately. [Utility follow-up audit](connections-followup.csv) · [Snap receipts](../web/snap-replays.js).

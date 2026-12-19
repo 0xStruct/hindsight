@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 import savant
 import server
+import snap
 from build_demo import WEB, citation, table
 from verify import check
 
@@ -45,12 +46,34 @@ class DemoDataTests(unittest.TestCase):
             entries = [r for r in sources if (r["proposal"], r["method"]) == key]
             for item, source in zip(answer["evidence"], entries, strict=True):
                 self.assertEqual(citation(item, source), item)
-        followup = replay["parks"]["followup"]
-        for item, source in zip(
-            followup["evidence"], table("followup.csv"), strict=True
-        ):
-            self.assertEqual(citation(item, source), item)
-        self.assertNotIn("score", followup)
+        for case, filename in [
+            ("parks", "followup.csv"),
+            ("connections", "connections-followup.csv"),
+        ]:
+            followup = replay[case]["followup"]
+            for item, source in zip(followup["evidence"], table(filename), strict=True):
+                self.assertEqual(citation(item, source), item)
+            self.assertNotIn("score", followup)
+
+    def test_snap_replays_match_case_payloads(self):
+        replay = json.loads(
+            snap.REPLAY.read_text()
+            .strip()
+            .removeprefix("const snapReplays = ")
+            .removesuffix(";")
+        )
+        self.assertEqual(set(replay), {"parks", "connections"})
+        for case, config in snap.CASE_CONFIG.items():
+            self.assertEqual(replay[case]["checks"], config["checks"])
+            for example, spec in config["packets"].items():
+                row = replay[case]["cases"][example]
+                self.assertEqual(row["observations"], spec["observations"])
+                self.assertEqual(row["choice"], spec["expected"])
+                request = snap.request_data(row["observations"], case)
+                self.assertEqual(
+                    savant.digest(json.dumps(request, sort_keys=True).encode()),
+                    row["request_sha256"],
+                )
 
     def test_source_mismatch(self):
         row = table("citations.csv")[1]
@@ -85,11 +108,11 @@ class DemoServerTests(unittest.TestCase):
         self.connection = HTTPConnection(*self.server.server_address, timeout=5)
         self.addCleanup(self.connection.close)
 
-    def request(self, text="Change the payment rule", path="/api/review"):
+    def request(self, text="Change the payment rule", path="/api/review", case="parks"):
         payload = (
-            {"observations": text}
+            {"observations": text, "case": case}
             if path == "/api/snap"
-            else {"case": "parks", "proposal": text}
+            else {"case": case, "proposal": text}
         )
         self.connection.request(
             "POST",
@@ -144,4 +167,9 @@ class DemoServerTests(unittest.TestCase):
                 self.request("Counts only", "/api/snap"),
                 (200, {"choice": "request_evidence"}),
             )
-            decide.assert_called_once_with("Counts only")
+            decide.assert_called_once_with("Counts only", "parks")
+            self.assertEqual(
+                self.request("Meter logs", "/api/snap", case="connections"),
+                (200, {"choice": "request_evidence"}),
+            )
+            decide.assert_called_with("Meter logs", "connections")

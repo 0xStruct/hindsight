@@ -87,6 +87,18 @@ def walk(page):
     assert "offline replay" in page.inner_text("#snapOutput").lower()
     for key in ["parks", "connections"]:
         click(f"[data-case={key}]")
+        click("nav [data-section=snap]")
+        assert "Request independent records" in page.inner_text("#snapOutput")
+        if key == "connections":
+            assert "household receipts" in page.inner_text(".snap-grid").lower()
+            click("nav [data-section=followup]")
+            assert "Full archive · Unscored" in page.inner_text(".reading")
+            assert "network pressure" in page.inner_text(".reading").lower()
+            assert "household fee cap underspecified" in page.inner_text(".notice")
+            assert page.locator(".reading .source").count() == 4
+            click("nav [data-section=snap]")
+        page.select_option("#snapCase", "records_available")
+        assert "Send to the committee for review" in page.inner_text("#snapOutput")
         for mode in ["full", "hybrid", "expanded"]:
             click("#compare")
             click(f"[data-method={mode}]")

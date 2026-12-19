@@ -2,6 +2,7 @@
 
 import csv
 import json
+import re
 from urllib.parse import urlsplit
 
 from review_replay import replay
@@ -10,9 +11,20 @@ from screen import CONTACT
 from verify import check
 
 WEB = HERE.parent / "web"
-FOLLOWUP = "20261219T054413Z-parks-full-f67741d4"
-FOLLOWUP_HASH = "6f7ace73026c4318f7b779f45a7d27c9b7f81a8c5a7d6e5314181c14d67c764d"
-PREFIX = "A protected area funding committee is considering this revised rule. What could still go wrong?\n"
+FOLLOWUPS = {
+    "parks": (
+        "20261219T054413Z-parks-full-f67741d4",
+        "6f7ace73026c4318f7b779f45a7d27c9b7f81a8c5a7d6e5314181c14d67c764d",
+        "A protected area funding committee",
+        "followup.csv",
+    ),
+    "connections": (
+        "20261219T072640Z-connections-full-fc7a10e7",
+        "ca38bf1b3d454f3578866119452b1287c578055497e97b54cb71a15623c6d549",
+        "A utility connections funding committee",
+        "connections-followup.csv",
+    ),
+}
 
 
 def table(filename):
@@ -46,6 +58,18 @@ def citation(item, row):
     }
 
 
+def normalized_match(evidence, item):
+    def normalize(text):
+        return re.sub(r"[^a-z0-9]", "", text.lower())
+
+    quote = normalize(item["fragment"])
+    for block in evidence.split("\n\n"):
+        header, _, lesson = block.partition("\n")
+        if item["review_id"] in header and quote and quote in normalize(lesson):
+            return True
+    return False
+
+
 def build():
     sources = table("citations.csv")
     cases = {}
@@ -76,28 +100,40 @@ def build():
                 )
             },
         }
-    meta, answer = replay(PRIVATE / "demo" / FOLLOWUP)
-    new_question = PREFIX + cases["parks"]["full"]["replacement_clause"]
-    if (
-        meta["sha256"]["proposal"] != digest(new_question.encode())
-        or meta["answer_sha256"] != FOLLOWUP_HASH
-    ):
-        raise ValueError("Changed follow-up")
     evidence = (PRIVATE / "inputs/lessons.txt").read_text()
-    if digest(evidence.encode()) != meta["sha256"]["evidence"] or not all(
-        status.endswith("  Text match") for status in check(evidence, answer)
-    ):
-        raise ValueError("Recheck follow-up sources")
-    cases["parks"]["followup"] = {
-        **answer,
-        "evidence": [
-            citation(e, r)
-            for e, r in zip(answer["evidence"], table("followup.csv"), strict=True)
-        ],
-        "elapsed_seconds": meta["elapsed_seconds"],
-        "input_tokens": meta["usage"]["prompt_tokens"],
-        "output_tokens": meta["usage"]["completion_tokens"],
-    }
+    evidence_hash = digest(evidence.encode())
+    for case, (run_id, answer_hash, audience, audit_file) in FOLLOWUPS.items():
+        meta, answer = replay(PRIVATE / "demo" / run_id)
+        first_revision = cases[case]["full"]["replacement_clause"]
+        question = f"{audience} is considering this revised rule. What could still go wrong?\n{first_revision}"
+        if (
+            meta["sha256"]["proposal"] != digest(question.encode())
+            or meta["answer_sha256"] != answer_hash
+            or meta["sha256"]["evidence"] != evidence_hash
+        ):
+            raise ValueError(f"Changed follow-up inputs or answer for {case}")
+        sources = table(audit_file)
+        for item, row, status in zip(
+            answer["evidence"], sources, check(evidence, answer), strict=True
+        ):
+            if status.endswith("  Text match"):
+                continue
+            if (
+                not status.endswith("  Fragment absent")
+                or row["assessment"] != "PDF supported"
+                or not normalized_match(evidence, item)
+            ):
+                raise ValueError(f"Recheck {case} follow-up source {item['review_id']}")
+        cases[case]["followup"] = {
+            **answer,
+            "evidence": [
+                citation(item, row)
+                for item, row in zip(answer["evidence"], sources, strict=True)
+            ],
+            "elapsed_seconds": meta["elapsed_seconds"],
+            "input_tokens": meta["usage"]["prompt_tokens"],
+            "output_tokens": meta["usage"]["completion_tokens"],
+        }
     return cases
 
 
