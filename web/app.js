@@ -472,9 +472,17 @@ async function runLive(text) {
     if (!res.ok)
       throw new Error(result.error || 'The server could not return a review.')
     if (
+      !result ||
       result.proposal !== text ||
       !['approve', 'revise', 'defer'].includes(result.decision) ||
       !Array.isArray(result.evidence) ||
+      result.evidence.length > 4 ||
+      !result.evidence.every((item) =>
+        item && ['review_id', 'fragment', 'application', 'kind', 'note'].every(
+          (field) => typeof item[field] === 'string' && item[field].trim(),
+        ) && ['Archive match', 'Unconfirmed'].includes(item.kind) &&
+        !item.page && !item.correction,
+      ) ||
       !Number.isFinite(result.elapsed_seconds) ||
       ![
         'risk',

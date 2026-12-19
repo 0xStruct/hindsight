@@ -76,9 +76,13 @@ Use [SubQ Savant 1.4](https://docs.subq.ai/using-the-api/models/) as the applica
 
 **Implementer** · GPT-6.3 Astra, high, for claims and data checks. GPT-6.1 Terra, medium, for optional visual QA.
 
-- [ ] **4.1** Test a clean checkout and the keyless demo. Check a missing key, interrupted request, malformed response and invalid source ID. Check narrow screens, keyboard access and recording readability.
+- [x] **4.1** Test a clean checkout and the keyless demo. Check a missing key, interrupted request, malformed response and invalid source ID. Check narrow screens, keyboard access and recording readability.
 - [ ] **4.2** Compare every headline and chart with the saved responses. Clearly identify fictional figures. Include the best short-context answer and any limitations.
 - [ ] **4.3** Prepare a public release folder containing code, sanitized results, dependency pins, setup steps, model configuration and attribution. Prefer a rebuild script for raw evidence. Check that no credentials, private logs or unrelated projects are included.
+
+**Phase 4 log**
+
+- **4.1** · Fresh clone on Python 3.12. All 17 unit tests passed, including invalid source IDs and broken streams. Chrome passed keyless replay, a keyboard-only voting and review path, draft editing, and simulated missing-key, interrupted and malformed responses with retry. Checked 320-pixel layout and inspected 720p screenshots of the main demo steps. The browser now rejects malformed citation entries before applying a live response.
 
 **Exit check** · Replay works offline and every highlighted finding is traceable to a model response and source.
 

@@ -11,6 +11,34 @@ from playwright.sync_api import sync_playwright
 from savant import ReviewError
 
 
+def tab_to(page, selector):
+    for _ in range(60):
+        if page.evaluate(
+            "(selector) => document.activeElement.matches(selector)", selector
+        ):
+            return
+        page.keyboard.press("Tab")
+    raise AssertionError(f"Unable to reach {selector} by keyboard")
+
+
+def keyboard_walk(page):
+    for selector in (
+        "#yes",
+        "nav [data-section=sources]",
+        ".source summary",
+        "nav [data-section=clause]",
+        ".challenge summary",
+        "#review [data-action=compare]",
+    ):
+        tab_to(page, selector)
+        page.keyboard.press("Enter")
+    assert page.locator("dialog[open]").count() == 1
+    tab_to(page, "[data-method=expanded]")
+    page.keyboard.press("Enter")
+    assert "Expanded RAG" in page.inner_text("#review")
+    assert page.locator("#review:focus").count() == 1
+
+
 def walk(page):
     page.set_default_timeout(5000)
     click = page.click
@@ -67,7 +95,7 @@ def main(channel):
         httpd.live = False
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
         browser = p.chromium.launch(channel=channel)
-        for width, height in [(1366, 825), (390, 844)]:
+        for width, height in [(1280, 720), (320, 760)]:
             page = browser.new_page(
                 viewport={"width": width, "height": height}, reduced_motion="reduce"
             )
@@ -82,17 +110,23 @@ def main(channel):
             )
             page.goto(
                 (server.WEB / "index.html").as_uri()
-                if width == 390
+                if width == 320
                 else f"http://127.0.0.1:{httpd.server_port}/"
             )
+            keyboard_walk(page)
+            page.reload()
             walk(page)
             page.click("#live")
             page.fill("#draft", "Review an amended clause")
             page.click("#editor [type=submit]")
-            if width == 390:
+            if width == 320:
                 page.wait_for_selector("#localOnly")
                 continue
             page.wait_for_selector("#again")
+            httpd.live = True
+            with patch.object(server, "api_key", return_value=""):
+                page.click("#again")
+                page.get_by_text("No Savant key configured.", exact=False).wait_for()
             answer = {
                 "proposal": "Review an amended clause",
                 "elapsed_seconds": 1.1,
@@ -113,12 +147,21 @@ def main(channel):
             with (
                 patch.object(server, "api_key", return_value="stub"),
                 patch.object(
-                    server, "review", side_effect=[ReviewError("Interrupted"), answer]
+                    server,
+                    "review",
+                    side_effect=[
+                        ReviewError("Interrupted"),
+                        {**answer, "evidence": [None]},
+                        answer,
+                    ],
                 ) as review,
             ):
                 httpd.live = True
                 page.click("#again")
                 page.get_by_text("Review failed.", exact=False).wait_for()
+                page.click("#again")
+                page.get_by_text("The review was incomplete.", exact=False).wait_for()
+                assert page.inner_text("#mode") == "Offline replay"
                 page.click("#again")
                 page.get_by_text("Live result", exact=True).wait_for()
                 review.assert_called_with("parks", answer["proposal"])
