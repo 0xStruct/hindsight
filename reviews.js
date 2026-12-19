@@ -421,6 +421,64 @@ const reviews = {
       "input_tokens": 32049.0,
       "output_tokens": 5277.0,
       "cached_input_tokens": 0.0
+    },
+    "followup": {
+      "alternative": "Two readings: (A) the binding constraint is utility leakage or inflated connection claims, so audits and baselines are the right safeguard; (B) the binding constraint is weak utility incentive and network pressure in poor areas, so conditionality mainly shifts risk to the utility and delays service.",
+      "challenge": "Against P001667, which found that performance incentives are necessary but charters insufficient, my wording may overrate a payment trigger: a utility that cannot recover costs may rationally let the advance lapse rather than invest. P003990's observation that communities readily see the benefits of water supply suggests household fees are less of a barrier than my affordability emphasis assumes.",
+      "decision": "revise",
+      "evidence": [
+        {
+          "application": "Supports basing the pressure and continuity standard on measured network diagnostics in the designated areas before making them payment conditions.",
+          "finding": "Evaluator lesson that project scope must rest on sound diagnostics.",
+          "fragment": "Defining the scope of the project based on incomplete diagnostics can adversely affect project performance",
+          "review_id": "P103999-ICRR",
+          "note": "Bangladesh’s review recommends sound diagnostics before large infrastructure works. Applying it to pressure and continuity is Savant’s recommendation. The PDF restores spacing lost in the archive.",
+          "kind": "PDF supported",
+          "page": "28",
+          "url": "https://documents1.worldbank.org/curated/en/099520012012139064/pdf/Bangladesh000B0r0Supply0Improvement.pdf#page=28",
+          "correction": ""
+        },
+        {
+          "application": "Suggests a payment trigger alone will not overcome weak utility management; the audit needs to be paired with an enforceable service obligation.",
+          "finding": "Evaluator lesson on utility incentives.",
+          "fragment": "Performance incentives are necessary to motivate boards and managers to improve performance",
+          "review_id": "P001667-ICRR",
+          "note": "Malawi’s evaluators say corporate charters alone are insufficient and call for good incentives and independent oversight. The report does not establish a repayment effect.",
+          "kind": "Warning",
+          "page": "2",
+          "url": "https://documents1.worldbank.org/curated/en/552581474851621523/pdf/000020051-20140612134621.pdf#page=2",
+          "correction": ""
+        },
+        {
+          "application": "Observation warning that a continuity condition may never be met when the investment does not address supply constraints.",
+          "finding": "Observation from the Maputo audit.",
+          "fragment": "The Project did not include NRW reduction and reliability improvement components, or related activities",
+          "review_id": "P125120-ICRR",
+          "note": "Maputo’s project tracked reliability and water loss without including corrective work. This supports checking what the investment can fix. The PDF restores spacing lost in the archive.",
+          "kind": "PDF supported",
+          "page": "17",
+          "url": "https://documents1.worldbank.org/curated/en/099210108262227569/pdf/P12512007f14ec09909107068b9aff99307.pdf#page=17",
+          "correction": ""
+        },
+        {
+          "application": "Analogy from health: independent verification supports results-based payment, but indicators must capture actual performance; meter readings and household receipts do that better than connection counts alone.",
+          "finding": "Evaluator lesson from a health results-based financing project.",
+          "fragment": "Adequate verification of results helps to minimize the gaming of the system",
+          "review_id": "P113202-ICRR",
+          "note": "Benin’s health review explains how verification supports payments for actual performance. This is an analogy for utility payments. The PDF supplies punctuation and spacing absent from the archive.",
+          "kind": "PDF supported",
+          "page": "17",
+          "url": "https://documents1.worldbank.org/curated/en/367791535139937616/pdf/Benin-BJ-Health-System-Performance-proj-FY10.pdf#page=17",
+          "correction": ""
+        }
+      ],
+      "replacement_clause": "Pay the capped unit reimbursement for incremental household connections in designated low-income areas, verified by a meter reading and a household-signed receipt, with independent audits on a random sample. Count only connections with a first-time meter record; exclude reconnections and regularized existing use. Where audits fail solely because of network pressure, suspend further advances, allow the utility to earn payment by restoring service, and require a deposit or escrow for any unrecovered advance. Publish baselines, audit results and rejection reasons.",
+      "risk": "The payment conditions can make the subsidy undisbursable in exactly the target areas: three months of verified pressure and continuity may fail for network reasons the utility cannot fix, while the recoverable advance has already been spent. The utility then carries a repayment obligation and households remain unconnected.",
+      "test": "Track audit rejection reasons: if most failures cite pressure or continuity at the connection point rather than unverifiable meters or duplicate counts, reading B dominates. Compare connections in designated versus adjacent non-designated areas, time from connection to payment, and whether rejected areas later receive service without the subsidy. Assess the utility's ability to repay the advance.",
+      "uncertainty": "Whether pressure failures reflect network capacity, utility discretion or audit error; whether the utility can repay; whether baseline counts can distinguish genuine new connections where meters are absent; and whether the affordability test excludes the poorest.",
+      "elapsed_seconds": 160.6,
+      "input_tokens": 2437440,
+      "output_tokens": 4580
     }
   }
 };

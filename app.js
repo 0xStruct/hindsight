@@ -72,6 +72,10 @@ const countries = {
   P006108: 'Bolivia',
   P037580: 'Benin',
   P165062: 'Niger',
+  P103999: 'Bangladesh',
+  P001667: 'Malawi',
+  P125120: 'Mozambique',
+  P113202: 'Benin',
 }
 const format = (x) => Number(x).toLocaleString('en-US')
 const initialCase = new URLSearchParams(location.search).get('case')
@@ -233,7 +237,7 @@ $('methodHelp').onclick = () => {
     <ol class="method-steps">
       <li><strong>Savant reviews the rule.</strong> Savant reads the proposal and 7,748 World Bank evaluation lessons in one request, flags risks and drafts a revised rule.</li>
       <li><strong>We check the citations.</strong> We match claims to the original reports and flag errors. Compare the full-archive answer with two retrieval baselines, all graded blindly by Savant.</li>
-      <li><strong>Snap checks readiness.</strong> In the parks case, Snap uses the revised rule and a checklist to decide whether to ask for more records or send the evidence for human review.</li>
+      <li><strong>Snap checks readiness.</strong> Snap uses the revised rule and a case-specific checklist to decide whether to ask for more records or send the evidence for human review.</li>
     </ol>
     <p class="fine">This replay shows saved responses. Your vote stays in this browser.</p>
     <a class="sourceLink" href="https://github.com/0xStruct/hindsight/blob/main/entry/RESULTS.md" target="_blank" rel="noopener noreferrer">Read the evaluation and source audit ↗</a>
@@ -272,7 +276,7 @@ function sources(r) {
     .map((item) => {
       const mismatch = item.kind === 'Wrong review'
       const title = item.page
-        ? countries[item.review_id.split('-')[0]]
+        ? countries[item.review_id.split('-')[0]] || 'World Bank evaluation'
         : mismatch
           ? 'Rejected attribution'
           : 'Unverified source'
@@ -321,7 +325,9 @@ function renderReview() {
     return
   }
   const r = current(),
-    follow = !live && key === 'parks' && method === 'full'
+    savedFull = !live && method === 'full',
+    second = reviews[key].followup,
+    follow = savedFull && Boolean(second)
   const pages = r.evidence.filter((x) => x.page).length
   const label = live ? 'Live review' : methods[method] + ' · Offline replay'
   const options = {
@@ -331,12 +337,9 @@ function renderReview() {
       : 'Sources (' + pages + '/' + r.evidence.length + ')',
     clause: 'Revised clause',
   }
-  if (follow) {
-    options.followup = 'Second review'
-    options.snap = 'Snap evidence check'
-  }
+  if (follow) options.followup = 'Second review'
+  if (savedFull && snapReplays[key]) options.snap = 'Snap evidence check'
   if (!options[section]) section = 'decision'
-  const second = reviews.parks.followup
   const tabs = Object.entries(options)
     .map(
       ([k, v]) =>
@@ -357,11 +360,20 @@ function renderReview() {
   } else if (section === 'snap') {
     content = snapPanel()
   } else if (section === 'followup') {
-    content = `<h3>Could conservation outlast the fund?</h3>
+    const parks = key === 'parks'
+    const title = parks ? 'Could conservation outlast the fund?' : 'What could still go wrong with utility payments?'
+    const verdict = { approve: 'It recommended approval.', revise: 'It recommended another revision.', defer: 'It recommended deferring the decision.' }[second.decision]
+    const example = parks
+      ? ` <a href="${esc(second.evidence[1].url)}" target="_blank" rel="noopener noreferrer">Bolivia · P006108-PPAR, p. 23 ↗</a> describes how support from communities, NGOs and donors helped sustain results without a dedicated long-term fund.`
+      : ' The review highlights a risk of delayed payment after a recoverable advance has already been spent.'
+    const note = parks
+      ? ''
+      : '<p class="notice">Review notes · The new clause leaves the three-month service requirement and household fee cap underspecified. The <a href="https://documents1.worldbank.org/curated/en/660481474503130943/pdf/000020051-20140529070137.pdf#page=2" target="_blank" rel="noopener noreferrer">Indonesia review · P003990-ICRR, p. 2 ↗</a> says communities saw benefits from water supply. It does not show that connection fees were affordable.</p>'
+    content = `<h3>${title}</h3>
    <p class="fine">Fresh Savant 1.4 session · Offline replay · Full archive · Unscored</p>${stats(second)}
-   <p class="introText">We gave Savant the proposed revision and asked what could still go wrong. It recommended another revision. <a href="${esc(second.evidence[1].url)}" target="_blank" rel="noopener noreferrer">Bolivia · P006108-PPAR, p. 23 ↗</a> describes how support from communities, NGOs and donors helped sustain results without a dedicated long-term fund.</p>
-   ${decision(second)}${clause(second, r.replacement_clause, 'First revision')}
-   <details class="challenge"><summary>Inspect four checked passages</summary>${sources(second)}</details>`
+   <p class="introText">We gave Savant the proposed revision and asked what could still go wrong. ${verdict}${example}</p>
+   ${decision(second)}${clause(second, r.replacement_clause, 'First revision')}${note}
+   <details class="challenge"><summary>Inspect the cited passages</summary>${sources(second)}</details>`
   } else {
     content =
       decision(r) +
@@ -383,7 +395,7 @@ const snapActions = {
   review_conflict: 'Investigate conflicting evidence',
   committee_review: 'Send to the committee for review',
 }
-let snapCase = 'counts_only'
+const snapSelections = {}
 
 function snapOutput(result, mode) {
   return `<div class="snap-result">
@@ -394,7 +406,8 @@ function snapOutput(result, mode) {
 }
 
 function snapPanel() {
-  const { checks, cases } = snapReplays
+  const { checks, cases } = snapReplays[key]
+  const snapCase = snapSelections[key] ?? Object.keys(cases)[0]
   const options = Object.entries(cases).map(([id, example]) =>
     `<option value="${id}" ${id === snapCase ? 'selected' : ''}>${esc(example.title)}</option>`
   ).join('')
@@ -433,7 +446,7 @@ async function checkWithSnap(button) {
     const response = await fetch('/api/snap', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ observations }),
+      body: JSON.stringify({ case: key, observations }),
       signal: AbortSignal.timeout(45000),
     })
     const result = await response.json()
@@ -455,8 +468,8 @@ async function checkWithSnap(button) {
 
 document.addEventListener('change', (event) => {
   if (event.target.id !== 'snapCase') return
-  snapCase = event.target.value
-  const example = snapReplays.cases[snapCase]
+  snapSelections[key] = event.target.value
+  const example = snapReplays[key].cases[snapSelections[key]]
   $('snapText').value = example.observations
   $('snapOutput').innerHTML = snapOutput(example, 'Offline replay')
 })
