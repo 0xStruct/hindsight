@@ -308,7 +308,10 @@ function renderReview() {
       : 'Sources (' + pages + '/' + r.evidence.length + ')',
     clause: 'Revised clause',
   }
-  if (follow) options.followup = 'Second review'
+  if (follow) {
+    options.followup = 'Second review'
+    options.snap = 'Snap evidence check'
+  }
   if (!options[section]) section = 'decision'
   const second = reviews.parks.followup
   const tabs = Object.entries(options)
@@ -328,6 +331,8 @@ function renderReview() {
           icon('arrow') +
           '</button>'
         : '')
+  } else if (section === 'snap') {
+    content = snapPanel()
   } else if (section === 'followup') {
     content = `<h3>Could conservation outlast the fund?</h3>
    <p class="fine">Fresh Savant 1.4 session · Offline replay · Full archive · Unscored</p>${stats(second)}
@@ -350,6 +355,97 @@ function renderReview() {
    <div class="reading">${content}</div>
    </article>`
 }
+const snapActions = {
+  request_evidence: 'Request independent records',
+  review_conflict: 'Investigate conflicting evidence',
+  committee_review: 'Send to the committee for review',
+}
+let snapCase = 'counts_only'
+
+function snapOutput(result, mode) {
+  return `<div class="snap-result">
+    <p class="kicker">${mode} · Snap 1.3</p>
+    <h3>${esc(snapActions[result.choice])}</h3>
+    <p class="fine">${esc(result.elapsed_seconds.toFixed(2))} s · Human decision required</p>
+  </div>`
+}
+
+function snapPanel() {
+  const { checks, cases } = snapReplays
+  const options = Object.entries(cases).map(([id, example]) =>
+    `<option value="${id}" ${id === snapCase ? 'selected' : ''}>${esc(example.title)}</option>`
+  ).join('')
+  const sample = cases[snapCase]
+  return `<div class="snap-grid">
+    <div>
+      <h3>Is the evidence ready for a vote?</h3>
+      <p>Snap receives Savant’s revised clause, the checklist, and the committee’s observations.</p>
+      <ul>${checks.map(check => `<li>${esc(check)}</li>`).join('')}</ul>
+    </div>
+    <div>
+      <label for="snapCase">Fictional evidence packet</label>
+      <select id="snapCase">${options}</select>
+      <label for="snapText">Observations</label>
+      <textarea id="snapText" maxlength="3000" rows="6">${esc(sample.observations)}</textarea>
+      <div id="snapOutput" aria-live="polite">${snapOutput(sample, 'Offline replay')}</div>
+      <button id="snapLive" class="border" type="button">Check with Snap live</button>
+    </div>
+  </div>`
+}
+
+async function checkWithSnap(button) {
+  const output = $('snapOutput')
+  const observations = $('snapText').value.trim()
+  if (!observations) {
+    output.textContent = 'Enter the observations to check.'
+    return
+  }
+  if (location.protocol !== 'http:' || location.hostname !== '127.0.0.1') {
+    output.textContent = 'For a live check, open the address from python3 entry/server.py --live.'
+    return
+  }
+  button.disabled = true
+  output.textContent = 'Snap is checking the evidence…'
+  try {
+    const response = await fetch('/api/snap', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ observations }),
+      signal: AbortSignal.timeout(45000),
+    })
+    const result = await response.json()
+    if (!response.ok) throw new Error(result.error)
+    if (
+      result.model !== 'subq-snap-1.3' ||
+      !Object.hasOwn(snapActions, result.choice) ||
+      !Number.isFinite(result.elapsed_seconds)
+    ) throw new Error('Snap returned an invalid decision.')
+    if (output.isConnected && $('snapText').value.trim() === observations)
+      output.innerHTML = snapOutput(result, 'Live check')
+  } catch (error) {
+    if (output.isConnected && $('snapText').value.trim() === observations)
+      output.textContent = error.name === 'TimeoutError' ? 'Snap timed out. Try again.' : error.message
+  } finally {
+    button.disabled = false
+  }
+}
+
+document.addEventListener('change', (event) => {
+  if (event.target.id !== 'snapCase') return
+  snapCase = event.target.value
+  const example = snapReplays.cases[snapCase]
+  $('snapText').value = example.observations
+  $('snapOutput').innerHTML = snapOutput(example, 'Offline replay')
+})
+
+document.addEventListener('input', (event) => {
+  if (event.target.id === 'snapText') $('snapOutput').textContent = 'Edited observations. Run a live check to evaluate this packet.'
+})
+
+document.addEventListener('click', (event) => {
+  if (event.target.closest('#snapLive')) checkWithSnap($('snapLive'))
+})
+
 function compare() {
   modal(
     'Compare reviews',

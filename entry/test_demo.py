@@ -85,11 +85,16 @@ class DemoServerTests(unittest.TestCase):
         self.connection = HTTPConnection(*self.server.server_address, timeout=5)
         self.addCleanup(self.connection.close)
 
-    def request(self, text="Change the payment rule"):
+    def request(self, text="Change the payment rule", path="/api/review"):
+        payload = (
+            {"observations": text}
+            if path == "/api/snap"
+            else {"case": "parks", "proposal": text}
+        )
         self.connection.request(
             "POST",
-            "/api/review",
-            json.dumps({"case": "parks", "proposal": text}),
+            path,
+            json.dumps(payload),
             {
                 "Origin": f"http://127.0.0.1:{self.server.server_port}",
                 "Content-Type": "application/json",
@@ -126,3 +131,17 @@ class DemoServerTests(unittest.TestCase):
             self.assertNotIn("PRIVATE", message["error"])
             self.assertEqual(self.request(), (200, {"decision": "revise"}))
             review.assert_called_with("parks", "Change the payment rule")
+
+    def test_snap_route(self):
+        with (
+            patch.object(server, "api_key", return_value="stub"),
+            patch.object(
+                server, "decide", return_value={"choice": "request_evidence"}
+            ) as decide,
+        ):
+            self.assertEqual(self.request("  ", "/api/snap")[0], 400)
+            self.assertEqual(
+                self.request("Counts only", "/api/snap"),
+                (200, {"choice": "request_evidence"}),
+            )
+            decide.assert_called_once_with("Counts only")

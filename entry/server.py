@@ -8,6 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from review_replay import replay
 from savant import HERE, INPUTS, ReviewError, api_key, run
+from snap import decide
 from verify import check
 
 WEB = HERE.parent / "web"
@@ -18,6 +19,7 @@ ASSETS = {
     "/style.css": "text/css",
     "/app.js": "application/javascript",
     "/reviews.js": "application/javascript",
+    "/snap-replays.js": "application/javascript",
     "/landscape.js": "application/javascript",
 }
 BUSY = threading.Lock()
@@ -71,7 +73,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         host = f"127.0.0.1:{self.server.server_port}"
         if (
-            self.path != "/api/review"
+            self.path not in ("/api/review", "/api/snap")
             or self.headers.get("Host") != host
             or self.headers.get("Origin") != "http://" + host
             or self.headers.get_content_type() != "application/json"
@@ -91,8 +93,9 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < size <= 16384:
                 raise ValueError
             data = json.loads(self.rfile.read(size))
-            case = data["case"]
-            proposal = data["proposal"]
+            snap = self.path == "/api/snap"
+            proposal = data["observations"] if snap else data["proposal"]
+            case = "parks" if snap else data["case"]
             if (
                 case not in ("parks", "connections")
                 or not isinstance(proposal, str)
@@ -102,7 +105,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError
         except (KeyError, ValueError, TypeError):
             return self.respond(
-                400, {"error": "Supply a case and a proposal of 1–3000 characters."}
+                400, {"error": "Supply a supported case and text of 1–3000 characters."}
             )
         if not BUSY.acquire(blocking=False):
             return self.respond(
@@ -113,11 +116,15 @@ class Handler(BaseHTTPRequestHandler):
                 return self.respond(
                     503,
                     {
-                        "error": "No Savant key configured. Set SUBQ_API_KEY on the server."
+                        "error": "No SubQ key configured. Set SUBQ_API_KEY on the server."
                     },
                 )
-            answer = review(case, proposal)
+            answer = decide(proposal) if snap else review(case, proposal)
         except (ReviewError, OSError, ValueError, TypeError, KeyError, ImportError):
+            if snap:
+                return self.respond(
+                    502, {"error": "Snap could not complete the check. Try again."}
+                )
             return self.respond(
                 502,
                 {
@@ -147,7 +154,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--live",
         action="store_true",
-        help="Allow explicit Savant requests from this local page.",
+        help="Allow explicit Savant and Snap requests from this local page.",
     )
     args = parser.parse_args()
     serve(args.port, args.live)

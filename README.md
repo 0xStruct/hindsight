@@ -10,6 +10,8 @@ For the release inventory, evaluation settings and clean-copy checks, see the [r
 
 The SubQ API sends the entire screened archive of 7,748 World Bank evaluation lessons to Savant 1.4 in a single request. The original parks review used 2,437,380 input tokens. Savant identifies a risk in the funding rule, explains which observations would distinguish competing explanations, proposes replacement language, and cites passages the committee can inspect. A separate full-context call reviews the proposed replacement. [Live setup and prompt](entry/DEMO.md).
 
+The parks replay also includes a Snap 1.3 evidence check. Snap sees Savant’s revised clause, a short checklist, and the observations available to the committee. In two fictional test packets, Snap requested missing records and referred a complete packet to the committee. The app displays the result as a screening step for a human vote. [Verification and live setup](entry/DEMO.md).
+
 For two proposals, the same reviewer also ran with about 32,000 tokens of retrieved evidence. Expanded retrieval scored 10/10 on both, and full context scored 9/10. Expanded search used queries informed by known examples. Savant generated and blindly graded the compared answers. [Results and source audit](entry/RESULTS.md).
 
 ## Evidence lab

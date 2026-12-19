@@ -64,6 +64,14 @@ def walk(page):
     click("nav [data-section=followup]")
     assert "Bolivia" in page.inner_text(".reading")
     assert page.locator(".reading .sourceLink").count() == 4
+    click("nav [data-section=snap]")
+    assert "Request independent records" in page.inner_text("#snapOutput")
+    page.select_option("#snapCase", "records_available")
+    assert "Send to the committee for review" in page.inner_text("#snapOutput")
+    page.fill("#snapText", "New observations for the committee.")
+    assert "Edited observations" in page.inner_text("#snapOutput")
+    page.select_option("#snapCase", "counts_only")
+    assert "offline replay" in page.inner_text("#snapOutput").lower()
     for key in ["parks", "connections"]:
         page.select_option("#case", key)
         for mode in ["full", "hybrid", "expanded"]:
@@ -126,7 +134,7 @@ def main(channel):
             httpd.live = True
             with patch.object(server, "api_key", return_value=""):
                 page.click("#again")
-                page.get_by_text("No Savant key configured.", exact=False).wait_for()
+                page.get_by_text("No SubQ key configured.", exact=False).wait_for()
             answer = {
                 "proposal": "Review an amended clause",
                 "elapsed_seconds": 1.1,

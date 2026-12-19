@@ -90,19 +90,7 @@ Use [SubQ Savant 1.4](https://docs.subq.ai/using-the-api/models/) as the applica
 
 **Exit check passed.** Replay works offline and the highlighted findings trace back to the saved reviews and source audits.
 
-## Phase 5 · Record and submit · 14:00–14:45
+## Snap evidence check
 
-**Implementer** · GPT-6.2 Sol, medium, for README and copy. The entrant handles final publishing and confirmations.
-
-- [ ] **5.1** By 14:15, capture a 60-second clip. Spend 8 seconds on the vote, 15 on one surprising precedent, 12 on alternate explanations, 15 on the revised clause and 10 on the comparison. Capture screenshots as backup.
-- [ ] **5.2** By 14:25, publish the public code repository with a README explaining Savant's core role. Verify the link signed out and keep the repo public through winner announcement.
-- [ ] **5.3** Post from a public X account with repository link, video or screenshots, @subquadratic, #BuiltWithSavant and #contest. Verify that the media and link open.
-- [ ] **5.4** Complete the [official form](https://subq.ai/contextmax) with the post and repository links, entrant details and required attestations. Save confirmation. Aim for 14:45, leaving 14 minutes.
-
-**Exit check** · Public repo, public X post and submitted form all confirmed.
-
-## If time slips
-
-- **13:00** · If full inference is failing, diagnose request size, response streaming or quota. If necessary, use a smaller reproducible cross-sector subset retaining all records from selected sectors, compare the same underlying collection, and disclose the reduced scope. Never handpick just the expected passages.
-- **13:30** · Drop the utility case, extra comparison and follow-up inference before cutting source checks. Keep the parks review and the expanded baseline.
-- **14:00** · Freeze features. Use screenshots if recording fails. No entry claim without working core Savant use.
+- [x] Add Snap 1.3 as a committee evidence check for the parks review. Verify both recorded outcomes and test the live path through the browser and local server.
+- **Verification** · Snap requested independent records for the counts-only packet in 0.917 s. It referred the packet with relevant independent records to a human committee in 0.673 s. All 18 unit tests and desktop and mobile browser walkthroughs passed. [Snap receipts](../web/snap-replays.js).

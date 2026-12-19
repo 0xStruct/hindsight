@@ -26,6 +26,12 @@ The archive builder needs curl and verifies the World Bank download. If the scre
 
 The page shows elapsed time, rejects incomplete responses and offers manual retry. Stopping the wait or leaving the page does not cancel a provider request. Check the server before retrying. Interactive runs use `~/.local/share/hindsight/demo/`. Live citations get an archive text check only. Their original PDFs still need review.
 
+## Check the parks evidence with Snap
+
+Open **Snap evidence check** in the parks full-context replay. Switch between the two fictional evidence packets to see the recorded Snap decisions. The counts-only packet routes to **Request independent records**. The packet with comparable patrol records and independent community reporting evidence routes to **Send to the committee for review**. Both decisions came from explicit Snap 1.3 calls. They screen the evidence for the committee and do not approve payment. [Recorded decisions and timing](../web/snap-replays.js).
+
+On the local server with `--live`, edit the observations and select **Check with Snap live**. Snap receives the saved Savant parks clause, the checklist and your observations through the Decisions API. It does not receive the full archive or the expected example results. The server uses the same SubQ key as Savant. To regenerate the demo receipts, run `python3 entry/snap.py --record`. This sends two provider requests. [Check implementation](snap.py).
+
 ## Sources and validation
 
 [The replay builder](build_demo.py) checks recorded answers against digests and joins them with the [run ledger](runs.csv), [citation audit](citations.csv) and [follow-up audit](followup.csv). It requires the original private runs. The checked-in [replay](../web/reviews.js) contains visible model responses and reviewed source notes. The comparisons summarize the responses. Historical evidence comes from the [World Bank dataset credited here](../README.md#source-and-license).

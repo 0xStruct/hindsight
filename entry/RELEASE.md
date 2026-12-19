@@ -10,6 +10,7 @@ Open `web/index.html` from the extracted folder. The browser runs the vote, seve
 | `entry/runs.csv`, `entry/scores.csv` | Request and answer digests, usage, durations and blind grades |
 | `entry/citations.csv`, `entry/followup.csv` | Source locators, quotation checks and interpretations |
 | `entry/savant.py`, `entry/prompt.txt` | Savant 1.4 configuration, including high reasoning, structured JSON and streaming, and the shared review prompt |
+| `entry/snap.py`, `web/snap-replays.js` | Committee evidence checklist, Decisions API client and two verified Snap receipts |
 | `entry/requirements.txt`, `requirements.txt` | Pinned Python dependencies for live review and for rebuilding the retrieval benchmark |
 | `build_pack.py`, `replay.py`, `entry/screen.py` | Checksum-verified World Bank download, archive rebuild and input screening |
 
