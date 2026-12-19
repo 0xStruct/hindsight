@@ -85,6 +85,11 @@ let key = 'parks',
 const current = () => live || reviews[key][method]
 const question = () =>
   draftText || (live ? live.proposal : reviews[key].proposal)
+const hostedReplay = location.protocol === 'https:'
+if (hostedReplay) {
+  $('live').hidden = true
+  $('edit').hidden = true
+}
 const smallMotion = matchMedia('(prefers-reduced-motion: reduce)')
 function jump(el) {
   el.scrollIntoView({
@@ -386,9 +391,9 @@ function snapPanel() {
       <label for="snapCase">Fictional evidence packet</label>
       <select id="snapCase">${options}</select>
       <label for="snapText">Observations</label>
-      <textarea id="snapText" maxlength="3000" rows="6">${esc(sample.observations)}</textarea>
+      <textarea id="snapText" maxlength="3000" rows="6" ${hostedReplay ? 'readonly' : ''}>${esc(sample.observations)}</textarea>
       <div id="snapOutput" aria-live="polite">${snapOutput(sample, 'Offline replay')}</div>
-      <button id="snapLive" class="border" type="button">Check with Snap live</button>
+      ${hostedReplay ? '' : '<button id="snapLive" class="border" type="button">Check with Snap live</button>'}
     </div>
   </div>`
 }
