@@ -96,7 +96,7 @@ def validate(answer):
     return answer
 
 
-def payload(case, mode):
+def payload(case, mode, proposal=None):
     name = "lessons.txt" if mode in ("full", "smoke") else f"{case}-{mode}.txt"
     if not (INPUTS / "manifest.json").is_file():
         raise ReviewError("Missing screened inputs. Run entry/screen.py first.")
@@ -112,7 +112,10 @@ def payload(case, mode):
     if mode == "smoke":
         evidence = "\n\n".join(evidence.split("\n\n", 3)[:3]) + "\n\n"
     prompt = (HERE / "prompt.txt").read_text()
-    proposal = (HERE / f"{case}.txt").read_text()
+    if proposal is None:
+        proposal = (HERE / f"{case}.txt").read_text()
+    elif mode != "full" or not proposal.strip() or len(proposal) > 3000:
+        raise ReviewError("Custom proposals need full evidence and 1–3000 characters.")
     if mode == "smoke":
         import tiktoken
 
@@ -217,10 +220,12 @@ def save(path, record):
     temp.replace(path)
 
 
-def run(case, mode):
-    data, meta = payload(case, mode)
+def run(case, mode, proposal=None):
+    data, meta = payload(case, mode, proposal)
+    # Keep interactive and follow-up calls out of the locked Phase 2 cohort.
+    directory = RUNS if proposal is None else PRIVATE / "demo"
     now = datetime.now(UTC)
-    folder = RUNS / f"{now:%Y%m%dT%H%M%SZ}-{case}-{mode}-{uuid4().hex[:8]}"
+    folder = directory / f"{now:%Y%m%dT%H%M%SZ}-{case}-{mode}-{uuid4().hex[:8]}"
     folder.mkdir(mode=0o700, parents=True)
     print(folder, flush=True)
     meta.update(started=now.isoformat(), status="running")

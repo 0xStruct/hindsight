@@ -4,6 +4,8 @@ Run from the Hindsight directory with Python 3.12. The existing workspace can us
 
 ## Prepare and inspect
 
+The full original archive stays outside Git. If `lessons.txt` is absent, first run `python3 build_pack.py` with curl available. This fetches and verifies the World Bank package.
+
 ```sh
 python3 entry/screen.py
 python3 entry/savant.py parks full

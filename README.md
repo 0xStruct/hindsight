@@ -1,4 +1,10 @@
-# Hindsight evidence lab
+# Hindsight
+
+**Would you pay the bonus if reported violations fell from 40 to 20?** Vote on a fictional park grant, examine the World Bank lessons behind Savant’s recommendation and decide how you would rewrite the rule.
+
+Open [web/index.html](web/index.html) locally for the offline demo. No build, key or server is required. For edited proposals, see the [live review setup](entry/DEMO.md).
+
+## Evidence lab
 
 Start with [the four cases](CASEBOOK.md). The proposals are illustrative and the evaluation reports are real. The original retrieval scores measure passage availability. The [Phase 1 review CLI and offline replay](entry/RUN.md) run separately from that benchmark. Track progress in the [implementation plan](entry/IMPLEMENTATION.md).
 

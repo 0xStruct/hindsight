@@ -12,7 +12,7 @@ Use [SubQ Savant 1.4](https://docs.subq.ai/using-the-api/models/) as the applica
 
 ## Phase 0 · Research already complete
 
-- [x] **0.1** Prepare 7,748 distinct lesson texts covering 7,576 projects. The [full input](../lessons.txt) measures 2,454,144 tokens with a proxy tokenizer.
+- [x] **0.1** Prepare 7,748 distinct lesson texts covering 7,576 projects. The full input (rebuild with [build_pack.py](../build_pack.py)) measures 2,454,144 tokens with a proxy tokenizer.
 - [x] **0.2** Prepare two proposals, four short evidence selections, [input hashes](inputs.json), [prompt](prompt.txt), [text checker](verify.py) and [scorecard](scores.csv).
 - [x] **0.3** Document [retrieval performance and historical examples](../CASEBOOK.md). Phase 1 uses separate screened inputs. Answer scoring belongs to Phase 2.
 
@@ -54,16 +54,23 @@ Use [SubQ Savant 1.4](https://docs.subq.ai/using-the-api/models/) as the applica
 
 **Exit check passed.** Three reviews per proposal, all audited. All 12 offline tests passed. Both scoring sessions replayed with matching hashes. The parks full review tied plain hybrid and trailed answer-informed retrieval by one point. Phase 3 should show what changes the vote and how the safeguards differ. These runs do not demonstrate a long-context advantage.
 
-## Phase 3 · Build the judge experience · 12:30–13:30, during inference
+## Phase 3 · Build the judge experience · Complete
 
 **Implementer** · GPT-6.2 Sol, medium. Use the interface contract in [prompt.txt](prompt.txt).
 
-- [ ] **3.1** Create one page with an editable example, a hypothetical 40-to-20 chart, and a vote. Show how falling reporting and falling incident rates can produce the same graph.
-- [ ] **3.2** Render the model's decision, alternative explanation and proposed test. Link each verified finding to its passage, project ID and report page. Keep illustrative arithmetic separate from historical evidence.
-- [ ] **3.3** Show original and revised clauses side by side. Let users reveal Savant's objection to its own revision. Label it as part of the same response. Add a fresh second review only if time permits.
-- [ ] **3.4** Connect the live review and clearly labeled offline replay. Add a comparison drawer with the strongest finding from each run, actual token usage and duration. Allow loading, retry and failure states.
+- [x] **3.1** Create one page with an editable example, a hypothetical 40-to-20 chart, and a vote. Show how falling reporting and falling incident rates can produce the same graph.
+- [x] **3.2** Render the model's decision, alternative explanation and proposed test. Link each verified finding to its passage, project ID and report page. Keep illustrative arithmetic separate from historical evidence.
+- [x] **3.3** Show original and revised clauses side by side. Let users reveal Savant's objection to its own revision. Label it as part of the same response. Add a fresh second review only if time permits.
+- [x] **3.4** Connect the live review and clearly labeled offline replay. Add a comparison drawer with the strongest finding from each run, actual token usage and duration. Allow loading, retry and failure states.
 
-**Exit check** · From a fresh browser, someone can vote, inspect a citation, read a concrete policy edit and compare reviews in under a minute without a key.
+**Phase 3 log**
+
+- **3.1** · The [single-page demo](../web/index.html) opens on a fictional reserve. Voting reveals two sets of numbers that produce 20 reports. The case selector also opens the utility proposal. Edited drafts can be voted on locally and stay separate from recorded answers.
+- **3.2** · Six saved assessments include the decision, alternative and test. The source panels show the model's passages and the audit notes, including the incorrect South African ID and the extraction discrepancy. Original reports open at the checked PDF pages.
+- **3.3** · The revised clause includes a self-critique from the same response. A fresh full-context session separately reviewed the parks revision in 134.13 seconds with 2,437,427 input and 7,275 output tokens. All [four additional passages](followup.csv) matched the screened archive and the original reports. This follow-up is unscored.
+- **3.4** · [Local server](server.py) supports explicit live requests and keeps generated results outside the scored cohort. The comparison drawer shows verified counts, scores, input and output tokens, elapsed time and method caveats. The [walkthrough](browser_check.py) exercises saved answers, draft isolation, failures and retry.
+
+**Exit check passed.** Automated Chrome sessions completed the vote, source, clause, objection and comparison path without a key on desktop and mobile. The browser retry used a simulated response. A timed human walkthrough remains useful before recording. See [demo instructions](DEMO.md).
 
 ## Phase 4 · Verify and package · 13:30–14:00
 
