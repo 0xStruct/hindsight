@@ -32,15 +32,16 @@
       <section class="hero">
         <div id="art" aria-hidden="true"></div>
         <div class="wrap intro">
-          <label class="case"
-            ><span id="caseName"></span
-            ><select aria-label="Choose a proposal" id="case">
-              <option value="parks">01 · Protected areas</option>
-              <option value="connections">02 · Utility connections</option>
-            </select></label
-          >
+          <div class="case-picker" role="group" aria-label="Choose a case">
+            <button type="button" data-case="parks" aria-pressed="true">Protected areas</button>
+            <button type="button" data-case="connections" aria-pressed="false">Utility connections</button>
+          </div>
           <h1 id="question"></h1>
           <p id="subtitle"></p>
+          <div class="hero-method">
+            <p>Savant reads 7,748 World Bank lessons. Snap checks the evidence in the parks case.</p>
+            <button type="button" id="methodHelp" class="link" aria-haspopup="dialog">How reviews are made</button>
+          </div>
         </div>
       </section>
       <div class="wrap">

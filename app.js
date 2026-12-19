@@ -12,7 +12,6 @@ const icons = {
   compare: 'M3 5h7v14H3z M14 5h7v14h-7z',
   spark: 'M10 3q0 9 8 9-8 0-8 9 0-9-8-9 8 0 8-9Z M19 2v6m-3-3h6',
   edit: 'M5 15 16 4a2 2 0 0 1 4 4L9 19l-6 2z M14 6l4 4',
-  down: 'm6 9 6 6 6-6',
   tree: 'M12 2 5 12h3l-5 6h18l-5-6h3Z M12 18v4',
   drop: 'M12 2C9 7 5 11 5 15a7 7 0 1 0 14 0c0-4-4-8-7-13Z',
   arrow: 'M4 12h16m-6-6 6 6-6 6',
@@ -75,7 +74,9 @@ const countries = {
   P165062: 'Niger',
 }
 const format = (x) => Number(x).toLocaleString('en-US')
-let key = 'parks',
+const initialCase = new URLSearchParams(location.search).get('case')
+const caseButtons = document.querySelectorAll('[data-case]')
+let key = initialCase === 'connections' ? 'connections' : 'parks',
   method = 'full',
   vote = '',
   section = 'decision',
@@ -119,13 +120,9 @@ function chart() {
 }
 function renderCase() {
   const parks = key === 'parks'
-  $('case').value = key
-  $('caseName').innerHTML =
-    icon(parks ? 'tree' : 'drop') +
-    (parks
-      ? 'Case 01 &nbsp;/&nbsp; Protected areas'
-      : 'Case 02 &nbsp;/&nbsp; Utilities') +
-    icon('down')
+  for (const button of caseButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.case === key))
+  }
   $('art').innerHTML = landscape(!parks)
   $('question').innerHTML = parks
     ? 'Would you pay<br>the <em>bonus?</em>'
@@ -213,13 +210,34 @@ for (const [id, ic] of [
   ['live', 'spark'],
   ['close', 'close'],
   ['edit', 'edit'],
+  ['methodHelp', 'info'],
 ])
   $(id).insertAdjacentHTML('afterbegin', icon(ic))
 $('yes').onclick = () => choose('yes')
 $('no').onclick = () => choose('no')
-$('case').onchange = (e) => {
-  key = e.target.value
-  reset()
+for (const button of caseButtons) {
+  button.insertAdjacentHTML('afterbegin', icon(button.dataset.case === 'parks' ? 'tree' : 'drop'))
+  button.onclick = () => {
+    if (button.dataset.case === key) return
+    key = button.dataset.case
+    if (location.protocol !== 'file:') {
+      const url = new URL(location.href)
+      url.searchParams.set('case', key)
+      history.replaceState(null, '', url)
+    }
+    reset()
+  }
+}
+$('methodHelp').onclick = () => {
+  modal('How reviews are made', `
+    <ol class="method-steps">
+      <li><strong>Savant reviews the rule.</strong> Savant reads the proposal and 7,748 World Bank evaluation lessons in one request, flags risks and drafts a revised rule.</li>
+      <li><strong>We check the citations.</strong> We match claims to the original reports and flag errors. Compare the full-archive answer with two retrieval baselines, all graded blindly by Savant.</li>
+      <li><strong>Snap checks readiness.</strong> In the parks case, Snap uses the revised rule and a checklist to decide whether to ask for more records or send the evidence for human review.</li>
+    </ol>
+    <p class="fine">This replay shows saved responses. Your vote stays in this browser.</p>
+    <a class="sourceLink" href="https://github.com/0xStruct/hindsight/blob/main/entry/RESULTS.md" target="_blank" rel="noopener noreferrer">Read the evaluation and source audit ↗</a>
+  `)
 }
 $('close').onclick = () => $('dialog').close()
 $('dialog').onclick = (e) => {
