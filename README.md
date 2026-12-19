@@ -6,6 +6,12 @@ Open [web/index.html](web/index.html) locally for the offline demo. No build, ke
 
 For the release inventory, evaluation settings and clean-copy checks, see the [release notes](entry/RELEASE.md).
 
+## How Hindsight uses Savant
+
+The SubQ API sends the entire screened archive of 7,748 World Bank evaluation lessons to Savant 1.4 in a single request. The original parks review used 2,437,380 input tokens. Savant identifies a risk in the funding rule, explains which observations would distinguish competing explanations, proposes replacement language, and cites passages the committee can inspect. A separate full-context call reviews the proposed replacement. [Live setup and prompt](entry/DEMO.md).
+
+For two proposals, the same reviewer also ran with about 32,000 tokens of retrieved evidence. Expanded retrieval scored 10/10 on both, and full context scored 9/10. Expanded search used queries informed by known examples. Savant generated and blindly graded the compared answers. [Results and source audit](entry/RESULTS.md).
+
 ## Evidence lab
 
 Start with [the four cases](CASEBOOK.md). The proposals are illustrative and the evaluation reports are real. The original retrieval scores measure passage availability. The [Phase 1 review CLI and offline replay](entry/RUN.md) run separately from that benchmark. Track progress in the [implementation plan](entry/IMPLEMENTATION.md).
