@@ -2,7 +2,7 @@
 
 **Would you pay the bonus if reported violations fell from 40 to 20?** Vote on a fictional park grant, examine the World Bank lessons behind Savant’s recommendation and decide how you would rewrite the rule.
 
-Open [web/index.html](web/index.html) locally for the offline demo. No build, key or server is required. For edited proposals, see the [live review setup](entry/DEMO.md).
+**Open the [keyless replay](https://0xstruct.github.io/hindsight/).** Vote on the bonus, inspect Savant’s sources and try the two saved Snap evidence checks. The replay also runs offline from [web/index.html](web/index.html). For live requests from a local checkout, see the [setup guide](entry/DEMO.md).
 
 For the release inventory, evaluation settings and clean-copy checks, see the [release notes](entry/RELEASE.md).
 
