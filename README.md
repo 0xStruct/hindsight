@@ -1,34 +1,41 @@
 # Hindsight
 
-**Would you pay a park manager a bonus after reported violations fell from 40 to 20?** The same numbers could reflect fewer incidents or fewer reports. Hindsight helps public funding teams use lessons from past projects to test a rule, rewrite it, and decide what evidence to ask for before voting.
+**A park reports 40 violations one year and 20 the next. Would you pay the manager a bonus?**
 
-**[Try the keyless replay](https://0xstruct.github.io/hindsight/)** · [Read the evaluation](entry/RESULTS.md) · [Set up live reviews](entry/DEMO.md)
+Hindsight helps public funding teams test a proposed rule against past World Bank evaluations. Savant finds risks and drafts a revision. Snap checks what evidence is available for a human decision.
 
-## Try both cases
+**[Open the keyless replay](https://0xstruct.github.io/hindsight/)** · [Read the evaluation](entry/RESULTS.md) · [Run it locally](entry/DEMO.md)
 
-| Case | What to look for |
+[![Hindsight replay showing both case buttons, a fictional park’s decline from 40 to 20 reported violations, and the committee vote](docs/replay.png)](https://0xstruct.github.io/hindsight/)
+
+*The figures and proposals in the demo are fictional. The replay shows saved model responses and links to real evaluation reports.*
+
+## A one-minute walkthrough
+
+1. **Pick a case and vote.** In [Protected areas](https://0xstruct.github.io/hindsight/), decide whether to pay a bonus when reports drop. In [Utility connections](https://0xstruct.github.io/hindsight/?case=connections), decide whether payment should wait until a utility verifies three months of service.
+2. **Inspect the evidence and read the rewrite.** In **Sources**, open the cited evaluations. Then open **Revised clause** to see how Savant would change the rule and where its own proposal could still fail.
+3. **Check what the committee can do next.** Open **Snap evidence check** in the parks case. Switch from reported totals to the packet with patrol and community evidence. The first asks for independent records. The second sends the evidence to the committee for review.
+
+## How Savant and Snap work together
+
+| Step | What happens |
 | --- | --- |
-| [Protected areas](https://0xstruct.github.io/hindsight/) | Vote on the park bonus, then compare two explanations for the same reported decline. Open **Snap evidence check** and switch between the two evidence packets to see when Snap asks for records and when it refers the case to the committee. |
-| [Utility connections](https://0xstruct.github.io/hindsight/?case=connections) | Decide whether utilities should be paid only after verified connections and three months of service. Check how advance funding and connection costs affect who can participate. |
+| Savant 1.4 reviews the proposal | One SubQ API request sends the proposal and all 7,748 screened World Bank evaluation lessons. The parks request used 2,437,380 input tokens. Savant identifies risks, proposes a test and drafts a replacement clause with citations. |
+| The source audit verifies the references | We match review IDs and excerpts against the archive, then check the original PDFs. The replay shows the source pages and flags citation errors. [Citation audit](entry/citations.csv). |
+| Snap 1.3 checks the evidence packet | Snap receives the revised rule, an evidence checklist and the available observations. It recommends a next step. The committee decides whether to approve the proposal. [Recorded decisions](web/snap-replays.js). |
 
-In either case, open **Sources** to inspect the cited passages and **Revised clause** to see what Savant would change. **Compare reviews** shows the full archive alongside two retrieval baselines. The proposals are fictional. The replay shows saved model responses and links to real evaluations.
+In the parks review, Savant used a road-contract evaluation from Nicaragua to question whether the rule could be enforced and a Kenyan reserve evaluation to ask whether communities would trust the monitoring. Those precedents help explain why the proposed bonus needs more than a falling count. The revised clause requires independently verified trends and accounts for patrol coverage. [Parks review and sources](entry/RESULTS.md#parks--would-you-pay-the-bonus).
 
-## How the reviews are made
+## What the evaluation found
 
-1. **Savant reviews the rule in context.** Savant 1.4 receives the proposal and all 7,748 screened World Bank evaluation lessons in one SubQ API request. It identifies a risk, proposes an observation that could distinguish explanations, cites precedents and drafts a replacement clause. The original parks review used 2,437,380 input tokens.
-2. **The source audit checks the claims.** We match review IDs and excerpts against the archive and open the original PDFs. The replay flags errors and keeps the source links visible. The full parks review drew on road-contract enforcement in Nicaragua and community interests in Kenya to ask whether a park bonus could be enforced and whether people would trust its oversight. [Citation audit](entry/citations.csv).
-3. **Snap checks whether the parks evidence is ready for human review.** Snap 1.3 receives Savant’s revised clause, a checklist and the available observations. With only reported totals, it asked for independent records. With comparable patrol records and community reporting evidence, it referred the packet to the committee. [Recorded decisions](web/snap-replays.js).
-
-## What the comparison found
-
-Savant wrote six reviews using the same instructions. A separate Savant session graded them blindly. The table shows scores out of 10.
+Savant completed six reviews with the same instructions. A separate Savant session scored them blindly on risk, the proposed test, evidence, the revised clause and the challenge to that clause. Each score is out of 10.
 
 | Case | Full archive | Hybrid retrieval | Expanded retrieval |
 | --- | ---: | ---: | ---: |
 | Protected areas | 9 | 9 | 10 |
 | Utility connections | 9 | 10 | 10 |
 
-Expanded search used extra queries informed by known examples. Across these two cases, it scored above the full-context review. The full archive still surfaced a distinct oversight question about community trust in the parks case. Two selected proposals and one grading pass per case limit what we can infer. [Results, token counts and source checks](entry/RESULTS.md) · [Comparison protocol](entry/COMPARE.md).
+Expanded retrieval scored 10/10 in both cases, tying hybrid retrieval on utilities. Its extra searches used known examples to help find relevant passages. The full-archive parks review surfaced the separate question about community trust. The comparison covers two selected cases and one grading pass per case. [Scores, usage and source checks](entry/RESULTS.md) · [Comparison protocol](entry/COMPARE.md).
 
 ## Potential use cases
 
