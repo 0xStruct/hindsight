@@ -47,4 +47,6 @@ Allow adaptive search, reranking and independent batch synthesis as additional b
 
 ## Source and license
 
+Project code is available under the [MIT License](LICENSE). World Bank data and original reports retain their own terms.
+
 Independent Evaluation Group, World Bank Group (2025), [World Bank Project Lessons](https://ieg.worldbankgroup.org/page/ieg-data-world-bank-project-lessons), March 12, 2025 snapshot in the [World Bank reproducibility package](https://reproducibility.worldbank.org/catalog/546/study-description), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include supplied corrections, normalization, grouping, metadata selection and analytical annotations. No endorsement is implied. Original linked reports are separate from the derived data.
