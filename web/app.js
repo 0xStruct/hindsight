@@ -78,12 +78,13 @@ const countries = {
   P113202: 'Benin',
 }
 const format = (x) => Number(x).toLocaleString('en-US')
-const initialCase = new URLSearchParams(location.search).get('case')
+const replayParams = new URLSearchParams(location.search)
+const initialCase = replayParams.get('case')
 const caseButtons = document.querySelectorAll('[data-case]')
 let key = initialCase === 'connections' ? 'connections' : 'parks',
   method = 'full',
   vote = '',
-  section = 'decision',
+  section = replayParams.get('view') || 'decision',
   live = null,
   pending = false,
   draftText = ''
@@ -227,6 +228,9 @@ for (const button of caseButtons) {
     if (location.protocol !== 'file:') {
       const url = new URL(location.href)
       url.searchParams.set('case', key)
+      url.searchParams.delete('view')
+      url.searchParams.delete('packet')
+      if (url.hash === '#review') url.hash = ''
       history.replaceState(null, '', url)
     }
     reset()
@@ -339,7 +343,7 @@ function renderReview() {
   }
   if (follow) options.followup = 'Second review'
   if (savedFull && snapReplays[key]) options.snap = 'Snap evidence check'
-  if (!options[section]) section = 'decision'
+  if (!Object.hasOwn(options, section)) section = 'decision'
   const tabs = Object.entries(options)
     .map(
       ([k, v]) =>
@@ -395,7 +399,7 @@ const snapActions = {
   review_conflict: 'Investigate conflicting evidence',
   committee_review: 'Send to the committee for review',
 }
-const snapSelections = {}
+const snapSelections = { [key]: replayParams.get('packet') }
 
 function snapOutput(result, mode) {
   return `<div class="snap-result">
@@ -407,7 +411,7 @@ function snapOutput(result, mode) {
 
 function snapPanel() {
   const { checks, cases } = snapReplays[key]
-  const snapCase = snapSelections[key] ?? Object.keys(cases)[0]
+  const snapCase = Object.hasOwn(cases, snapSelections[key]) ? snapSelections[key] : Object.keys(cases)[0]
   const options = Object.entries(cases).map(([id, example]) =>
     `<option value="${id}" ${id === snapCase ? 'selected' : ''}>${esc(example.title)}</option>`
   ).join('')
@@ -559,6 +563,7 @@ document.addEventListener('click', (e) => {
   }
 })
 renderCase()
+if (location.hash === '#review') $('review').scrollIntoView({ behavior: 'instant' })
 
 $('live').onclick = edit
 $('dialog').addEventListener('cancel', (e) => {

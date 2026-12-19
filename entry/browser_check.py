@@ -119,6 +119,24 @@ def walk(page):
     assert "Offline replay" in page.inner_text("#mode")
 
 
+def check_replay_links(page, url):
+    page.goto(url + "?case=connections&view=snap&packet=records_available#review")
+    assert (
+        page.locator("nav [data-section=snap]").get_attribute("aria-pressed") == "true"
+    )
+    assert page.locator("#snapCase").input_value() == "records_available"
+    assert "Send to the committee for review" in page.inner_text("#snapOutput")
+    page.goto(url + "?case=connections&view=clause#review")
+    assert (
+        page.locator("nav [data-section=clause]").get_attribute("aria-pressed")
+        == "true"
+    )
+    assert "recoverable pre-financing advance" in page.inner_text(".clause")
+    page.goto(url + "?case=parks&view=snap&packet=unknown#review")
+    assert page.locator("#snapCase").input_value() == "counts_only"
+    assert "Request independent records" in page.inner_text("#snapOutput")
+
+
 def main(channel):
     errors = []
     with (
@@ -141,11 +159,13 @@ def main(channel):
                     else None
                 ),
             )
-            page.goto(
+            url = (
                 (server.WEB / "index.html").as_uri()
                 if width == 320
                 else f"http://127.0.0.1:{httpd.server_port}/"
             )
+            check_replay_links(page, url)
+            page.goto(url)
             keyboard_walk(page)
             page.reload()
             walk(page)

@@ -16,15 +16,29 @@ Hindsight helps public funding teams test a proposed rule against past World Ban
 2. **Inspect the evidence and read the rewrite.** In **Sources**, open the cited evaluations. Then open **Revised clause** to see how Savant would change the rule and where its own proposal could still fail.
 3. **Check what the committee can do next.** Open **Snap evidence check** in either case. Switch between the incomplete and verified packets to see when Snap asks for records and when it refers the evidence to the committee.
 
-## What the replay produces
+## What both cases produce
 
-**Savant’s revised clause.** The parks replay shows the proposed rule beside Savant’s rewrite. Expand **What could still go wrong?** to see the model’s own challenge and the citation audit.
+Select a screenshot to open that panel in the keyless replay.
 
-[![Savant’s recorded full-context parks review, showing the proposed clause, the rewrite, and the source correction](docs/savant-review.png)](https://0xstruct.github.io/hindsight/#review)
+### Protected areas
 
-**Snap’s evidence check.** With only reported totals in the parks case, Snap asks for independent records. In [Utility connections](https://0xstruct.github.io/hindsight/?case=connections#review), it checks the connection baseline, three months of service and household fees before referring a claim for human review.
+**Savant’s revised clause.** The rewrite considers verified trends and patrol coverage before rewarding a manager. Savant’s self-critique and the source audit appear below it.
 
-[![Snap’s recorded decision to request independent records, alongside the evidence checklist and fictional records](docs/snap-evidence-check.png)](https://0xstruct.github.io/hindsight/#review)
+[![Protected areas case showing the original park bonus rule, Savant’s revised clause, and the source audit](docs/savant-review.png)](https://0xstruct.github.io/hindsight/?case=parks&view=clause#review)
+
+**Snap’s evidence check.** With only the reported totals, Snap asks for independent records.
+
+[![Protected areas case showing the checklist and Snap’s decision to request independent records](docs/snap-evidence-check.png)](https://0xstruct.github.io/hindsight/?case=parks&view=snap&packet=counts_only#review)
+
+### Utility connections
+
+**Savant’s revised clause.** The rewrite proposes a recoverable advance, a household fee cap and an independent check of three months of service before reimbursement.
+
+[![Utility connections case showing Savant’s revised payment rule and self-critique](docs/utility-review.png)](https://0xstruct.github.io/hindsight/?case=connections&view=clause#review)
+
+**Snap’s evidence check.** With a connection baseline, verified service records and household receipts, Snap refers the claim to the committee for human review.
+
+[![Utility connections case showing the verified service and fees packet and Snap’s decision to refer it to the committee](docs/utility-snap-evidence-check.png)](https://0xstruct.github.io/hindsight/?case=connections&view=snap&packet=records_available#review)
 
 ## How Savant and Snap work together
 
