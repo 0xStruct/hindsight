@@ -42,6 +42,19 @@ def keyboard_walk(page):
 def walk(page):
     page.set_default_timeout(5000)
     click = page.click
+    for case in ("parks", "connections"):
+        assert page.locator(f"[data-case={case}]").is_visible()
+    assert page.locator("[data-case=parks]").get_attribute("aria-pressed") == "true"
+    live_case = page.locator("[data-case=connections]")
+    live_case.focus()
+    live_case.press("Enter")
+    assert live_case.get_attribute("aria-pressed") == "true"
+    assert "utilities" in page.inner_text("#question")
+    click("[data-case=parks]")
+    click("#methodHelp")
+    assert "7,748" in page.inner_text("#dialog")
+    assert "Snap checks readiness" in page.inner_text("#dialog")
+    page.keyboard.press("Escape")
     start = monotonic()
     page.locator("#yes").press("Enter")
     assert "50% reported" in page.inner_text("#reason")
@@ -73,7 +86,7 @@ def walk(page):
     page.select_option("#snapCase", "counts_only")
     assert "offline replay" in page.inner_text("#snapOutput").lower()
     for key in ["parks", "connections"]:
-        page.select_option("#case", key)
+        click(f"[data-case={key}]")
         for mode in ["full", "hybrid", "expanded"]:
             click("#compare")
             click(f"[data-method={mode}]")
@@ -82,7 +95,7 @@ def walk(page):
             click("nav [data-section=clause]")
             assert page.locator(".clause p").count() == 2
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
-    page.select_option("#case", "parks")
+    click("[data-case=parks]")
     click("#edit")
     page.fill("#draft", "Set a new payment threshold.")
     click("[data-action=apply]")

@@ -2,7 +2,7 @@
 
 ## Replay without a key
 
-The [public replay](https://0xstruct.github.io/hindsight/) runs from GitHub Pages. It includes the same proposals, source audit and recorded Snap checks as the offline copy.
+The [public replay](https://0xstruct.github.io/hindsight/) runs from GitHub Pages. Both cases and **How reviews are made** are visible in the hero. The hosted and offline copies use the same saved proposals, source audit and recorded Snap checks.
 
 Open [web/index.html](../web/index.html) locally with the other files in the same folder. The entire page runs offline, including all model answers and source excerpts. Opening the original World Bank PDFs requires a connection. Alternatively, run `python3 entry/server.py` from the repository root with Python 3.12 and visit the printed loopback URL.
 
