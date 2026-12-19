@@ -1,0 +1,101 @@
+case,method,source,phrase,passage_rank,passage_tokens,source_tokens
+parks,BM25,P058503,graduate,1,95,95
+parks,BM25,P127490,increased reporting,219,39617,39617
+parks,BM25,P154803,ostracized,444,81522,81522
+parks,BM25,P143184-PPAR,under-report,177,32605,28349
+parks,BM25,P074633-PPAR,over-report,12187,2142393,710842
+parks,BM25,P051564,bonus,11037,1970241,1970241
+parks,BGE,P058503,graduate,1,95,95
+parks,BGE,P127490,increased reporting,330,57637,57637
+parks,BGE,P154803,ostracized,6349,1116111,476744
+parks,BGE,P143184-PPAR,under-report,4688,820831,290391
+parks,BGE,P074633-PPAR,over-report,10695,1878297,1358956
+parks,BGE,P051564,bonus,247,42986,42986
+parks,hybrid,P058503,graduate,1,95,95
+parks,hybrid,P127490,increased reporting,214,38997,38997
+parks,hybrid,P154803,ostracized,868,156302,156302
+parks,hybrid,P143184-PPAR,under-report,340,61062,53789
+parks,hybrid,P074633-PPAR,over-report,13380,2389696,1156280
+parks,hybrid,P051564,bonus,511,91128,91128
+parks,expanded,P058503,graduate,1,95,95
+parks,expanded,P127490,increased reporting,205,38336,38336
+parks,expanded,P154803,ostracized,2,353,353
+parks,expanded,P143184-PPAR,under-report,765,141187,141187
+parks,expanded,P074633-PPAR,over-report,96,17726,17726
+parks,expanded,P051564,bonus,570,106311,106311
+grants,BM25,P040195,equitably,2824,518262,518262
+grants,BM25,P085786,winning,30,5957,5957
+grants,BM25,P094152,sliding scale,804,146899,146899
+grants,BM25,P074290,unaffordable,14456,2556984,2556796
+grants,BM25,P154464,borrowing capacity,8689,1591085,1591085
+grants,BM25,P122478,15 countries,5265,962344,962344
+grants,BGE,P040195,equitably,267,49343,49343
+grants,BGE,P085786,winning,3,521,521
+grants,BGE,P094152,sliding scale,253,46804,46804
+grants,BGE,P074290,unaffordable,11747,2129571,820880
+grants,BGE,P154464,borrowing capacity,826,153459,153459
+grants,BGE,P122478,15 countries,307,56679,56679
+grants,hybrid,P040195,equitably,523,96653,96653
+grants,hybrid,P085786,winning,2,396,396
+grants,hybrid,P094152,sliding scale,397,73442,73442
+grants,hybrid,P074290,unaffordable,14945,2677523,1852290
+grants,hybrid,P154464,borrowing capacity,1679,310740,310740
+grants,hybrid,P122478,15 countries,627,116162,116162
+grants,expanded,P040195,equitably,11,1939,1939
+grants,expanded,P085786,winning,2,396,396
+grants,expanded,P094152,sliding scale,3,523,523
+grants,expanded,P074290,unaffordable,626,111911,111911
+grants,expanded,P154464,borrowing capacity,18,3244,3244
+grants,expanded,P122478,15 countries,5,970,970
+connections,BM25,P104945,cash constraints,12,2347,2347
+connections,BM25,P132979,accrued interest,65,12104,207
+connections,BM25,P120660,penalties,2399,447594,29827
+connections,BM25,P118113,block grant reimbursement,7159,1320641,254126
+connections,BM25,P152693,prefinancing,3438,640312,640312
+connections,BM25,P152936,internal wiring,34,6478,6478
+connections,BM25,P111760,internal plumbing,110,20779,20779
+connections,BM25,P108654,in parallel,13,2560,2560
+connections,BGE,P104945,cash constraints,100,17158,17158
+connections,BGE,P132979,accrued interest,1245,212312,172809
+connections,BGE,P120660,penalties,41,6896,6896
+connections,BGE,P118113,block grant reimbursement,1228,209131,67723
+connections,BGE,P152693,prefinancing,1773,306269,306269
+connections,BGE,P152936,internal wiring,1485,255632,255632
+connections,BGE,P111760,internal plumbing,12136,2129364,225129
+connections,BGE,P108654,in parallel,1025,173832,173832
+connections,hybrid,P104945,cash constraints,2,364,364
+connections,hybrid,P132979,accrued interest,133,23572,2702
+connections,hybrid,P120660,penalties,95,17041,17041
+connections,hybrid,P118113,block grant reimbursement,2385,430218,115258
+connections,hybrid,P152693,prefinancing,2676,482662,482662
+connections,hybrid,P152936,internal wiring,84,15292,15292
+connections,hybrid,P111760,internal plumbing,245,43560,43560
+connections,hybrid,P108654,in parallel,31,5675,5675
+connections,expanded,P104945,cash constraints,6,1154,1154
+connections,expanded,P132979,accrued interest,7,1366,360
+connections,expanded,P120660,penalties,3,586,586
+connections,expanded,P118113,block grant reimbursement,9,1675,1675
+connections,expanded,P152693,prefinancing,29,4892,4892
+connections,expanded,P152936,internal wiring,62,11218,11218
+connections,expanded,P111760,internal plumbing,83,14900,14900
+connections,expanded,P108654,in parallel,4,799,799
+irrigation,BM25,P073977-PPAR,recoverable flows,273,51493,8472
+irrigation,BM25,P111163,caps,775,145132,103507
+irrigation,BM25,P123457-PPAR,separate groups,6,1199,1199
+irrigation,BM25,P158576,yield increase,2,399,399
+irrigation,BM25,P075035-PPAR,water demand,22,4334,3520
+irrigation,BGE,P073977-PPAR,recoverable flows,180,33411,1032
+irrigation,BGE,P111163,caps,54,9958,9958
+irrigation,BGE,P123457-PPAR,separate groups,37,6921,6921
+irrigation,BGE,P158576,yield increase,18,3348,3348
+irrigation,BGE,P075035-PPAR,water demand,1018,189854,5604
+irrigation,hybrid,P073977-PPAR,recoverable flows,201,38022,2337
+irrigation,hybrid,P111163,caps,118,22698,22698
+irrigation,hybrid,P123457-PPAR,separate groups,10,1765,1765
+irrigation,hybrid,P158576,yield increase,2,399,399
+irrigation,hybrid,P075035-PPAR,water demand,63,12307,5466
+irrigation,expanded,P073977-PPAR,recoverable flows,6,976,976
+irrigation,expanded,P111163,caps,7,1182,282
+irrigation,expanded,P123457-PPAR,separate groups,22,4193,4193
+irrigation,expanded,P158576,yield increase,4,643,643
+irrigation,expanded,P075035-PPAR,water demand,81,15899,1623

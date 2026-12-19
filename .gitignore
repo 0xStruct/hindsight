@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+*.zip
+chunks.json
+vectors.npy
+model_quantized.onnx
+tokenizer.json
+runs/
+
+# Rebuild the original unscreened archive with build_pack.py
+/lessons.txt
+.DS_Store

@@ -1,0 +1,6 @@
+numpy==2.5.5
+onnxruntime==1.32.0
+bm25s==0.3.17
+tiktoken==0.14.0
+tokenizers==0.21.4
+scipy==1.18.1

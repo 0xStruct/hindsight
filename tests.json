@@ -1,0 +1,18 @@
+{
+"parks":{
+"proposal":"We will fund new protected areas generously, reduce grants once a reserve graduates to mature status, and reward park managers for annual reductions in reported illegal activity. What could go wrong?",
+"expand":["conservation protected areas graduation recurrent funding perverse incentives sustainability management","grievance mechanisms reporting abuse incidents community trust retaliation work stoppage underreporting","forest monitoring biodiversity conservation incentives land degradation sanctions increased reporting","performance based financing bonuses data gaming over reporting per capita incentives public service providers"],
+"targets":["P058503","P127490","P154803","P143184-PPAR","P074633-PPAR","P051564"]},
+"grants":{
+"proposal":"We will select fifteen districts for a competitive rural investment fund. Communities must write proposals, contribute a fixed share, and obtain reimbursement after construction. How can we make the program fair to the poorest?",
+"expand":["community driven development competitive grant applications equitable resource allocation winning proposals education geographic targeting","matching grants rural farmers counterpart contribution excluding small poor beneficiaries sliding scale","municipal finance limited borrowing capacity subnational governments prefinance works reimbursement grant","selection bias likelihood of success capacity building limited number of countries projects greatest need"],
+"targets":["P040195","P085786","P094152","P074290","P154464","P122478"]},
+"connections":{
+"proposal":"We will pay utilities only after verified household connections and three months of reliable service in low-income areas. What risks to implementation, financing and take-up should we address?",
+"expand":["water sanitation utilities grants output based aid credit prefinancing loans interest disbursement upfront investment contractors","electricity grid low income access output based pre grant financing performance penalties incentives management contract","household connections sewerage treatment internal plumbing wiring fees adoption affordability last mile","government block grants reimbursement delays pre-financing budget procedures local authorities results based financing"],
+"targets":["P104945","P132979","P120660","P118113","P152693","P152936","P111760","P108654"]},
+"irrigation":{
+"proposal":"We will fund efficient irrigation and improved seeds. Lower withdrawals and rising crop yields will show that we saved water and improved farm productivity. How should a reviewer challenge this claim?",
+"expand":["irrigation water savings recoverable return flows groundwater basin water accounting","consumption caps water rights withdrawal evapotranspiration irrigation area conservation farmer income","crop yield attribution irrigation seeds project adoption beneficiaries overlap evaluation indicators","water productivity total water demand higher incomes irrigation technology conservation"],
+"targets":["P073977-PPAR","P111163","P123457-PPAR","P158576","P075035-PPAR"]}
+}

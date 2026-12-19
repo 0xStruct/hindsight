@@ -1,0 +1,26 @@
+{
+  "parks-hybrid.txt": {
+    "chunks": 173,
+    "cl100k_base": 31770,
+    "sha256": "ad9300127cd0372ba197f780052d0a88cce6c7e9362ad12733effed8eb8d7f84"
+  },
+  "parks-expanded.txt": {
+    "chunks": 174,
+    "cl100k_base": 31847,
+    "sha256": "b4d18955845317dc60da161d215f9d04c3ea2971e87bc71f097b6aec28291af3"
+  },
+  "connections-hybrid.txt": {
+    "chunks": 180,
+    "cl100k_base": 31977,
+    "sha256": "9d45ab6139e730b01a41b90718c048496c851b7f02d37cbd75cc04ee8065d132"
+  },
+  "connections-expanded.txt": {
+    "chunks": 175,
+    "cl100k_base": 31976,
+    "sha256": "1e84d5b1641e57111275a8682194a2f59051bee192788b18eef473a0e4965c09"
+  },
+  "../lessons.txt": {
+    "cl100k_base": 2454144,
+    "sha256": "c0f43af3c9eb55c724eb92e04099c8137f461b7f8e0058585e7555ed67b7e066"
+  }
+}
