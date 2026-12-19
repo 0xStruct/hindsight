@@ -15,3 +15,6 @@ runs/
 # Rebuild the original unscreened archive with build_pack.py
 /lessons.txt
 .DS_Store
+
+# Generated release builds
+/dist/

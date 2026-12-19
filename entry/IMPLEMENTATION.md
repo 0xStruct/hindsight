@@ -72,13 +72,13 @@ Use [SubQ Savant 1.4](https://docs.subq.ai/using-the-api/models/) as the applica
 
 **Exit check passed.** Automated Chrome sessions completed the vote, source, clause, objection and comparison path without a key on desktop and mobile. The browser retry used a simulated response. A timed human walkthrough remains useful before recording. See [demo instructions](DEMO.md).
 
-## Phase 4 · Verify and package · 13:30–14:00
+## Phase 4 · Verify and package · Complete
 
 **Implementer** · GPT-6.3 Astra, high, for claims and data checks. GPT-6.1 Terra, medium, for optional visual QA.
 
 - [x] **4.1** Test a clean checkout and the keyless demo. Check a missing key, interrupted request, malformed response and invalid source ID. Check narrow screens, keyboard access and recording readability.
 - [x] **4.2** Compare every headline and chart with the saved responses. Clearly identify fictional figures. Include the best short-context answer and any limitations.
-- [ ] **4.3** Prepare a public release folder containing code, sanitized results, dependency pins, setup steps, model configuration and attribution. Prefer a rebuild script for raw evidence. Check that no credentials, private logs or unrelated projects are included.
+- [x] **4.3** Prepare a public release folder containing code, sanitized results, dependency pins, setup steps, model configuration and attribution. Prefer a rebuild script for raw evidence. Check that no credentials, private logs or unrelated projects are included.
 
 **Phase 4 log**
 
@@ -86,7 +86,9 @@ Use [SubQ Savant 1.4](https://docs.subq.ai/using-the-api/models/) as the applica
 
 - **4.2** · Rebuilt the replay byte for byte from seven saved responses and cross-checked the chart, headline, comparison summaries, clauses, grades, usage and PDF locators. Labeled both scenarios as fictional in the headline copy and chart. The comparison shows the 10/10 expanded-RAG parks answer and discloses its answer-informed queries and same-model grader. The Bolivia follow-up now displays only its own citations and source notes. See the [results](RESULTS.md).
 
-**Exit check** · Replay works offline and every highlighted finding is traceable to a model response and source.
+- **4.3** · Prepared `dist/hindsight/` and `entry-kit.zip` from the release commit. The archive includes the replay, source audits, run ledger, setup, model settings, pinned dependencies and World Bank attribution. A fresh checkout rebuilt 7,748 lessons, matched the screened input manifest and reproduced both retrieval benchmark CSVs byte for byte. Checked the package contents for credentials, private run files and unrelated projects. The extracted copy passed all 17 tests, Chrome walkthroughs and a browser-offline vote, citation and comparison check. See the [release notes](RELEASE.md).
+
+**Exit check passed.** Replay works offline and the highlighted findings trace back to the saved reviews and source audits.
 
 ## Phase 5 · Record and submit · 14:00–14:45
 

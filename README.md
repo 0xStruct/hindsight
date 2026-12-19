@@ -4,6 +4,8 @@
 
 Open [web/index.html](web/index.html) locally for the offline demo. No build, key or server is required. For edited proposals, see the [live review setup](entry/DEMO.md).
 
+For the release inventory, evaluation settings and clean-copy checks, see the [release notes](entry/RELEASE.md).
+
 ## Evidence lab
 
 Start with [the four cases](CASEBOOK.md). The proposals are illustrative and the evaluation reports are real. The original retrieval scores measure passage availability. The [Phase 1 review CLI and offline replay](entry/RUN.md) run separately from that benchmark. Track progress in the [implementation plan](entry/IMPLEMENTATION.md).
