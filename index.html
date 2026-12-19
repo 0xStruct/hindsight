@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f8f7ef" />
+    <title>Hindsight · Policy review</title>
+    <meta name="description" content="Vote on a fictional park grant, explore the evidence Savant found in World Bank evaluations, and replay Snap’s evidence checks." />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="landscape.js"></script>
+    <script defer src="reviews.js"></script>
+    <script defer src="snap-replays.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="./index.html"
+          ><img src="mark.svg" width="38" height="38" alt="" />Hindsight</a
+        >
+        <span id="mode"></span>
+        <button id="compare" class="border" aria-haspopup="dialog">
+          Compare reviews
+        </button>
+        <button id="live" class="solid" aria-haspopup="dialog">
+          Live review
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div id="art" aria-hidden="true"></div>
+        <div class="wrap intro">
+          <label class="case"
+            ><span id="caseName"></span
+            ><select aria-label="Choose a proposal" id="case">
+              <option value="parks">01 · Protected areas</option>
+              <option value="connections">02 · Utility connections</option>
+            </select></label
+          >
+          <h1 id="question"></h1>
+          <p id="subtitle"></p>
+        </div>
+      </section>
+      <div class="wrap">
+        <section class="board" aria-label="Your decision">
+          <article class="card chart" id="chart"></article>
+          <article class="card vote">
+            <div class="row">
+              <h2 id="proposalHeading">The proposal</h2>
+              <button id="edit" class="link" aria-haspopup="dialog">
+                Edit
+              </button>
+            </div>
+            <p id="proposal"></p>
+            <div class="voting">
+              <div class="row">
+                <h3 class="kicker" id="voteLabel">Your vote</h3>
+                <span id="voteStatus" role="status"></span>
+              </div>
+              <div class="choices" role="group" aria-labelledby="voteLabel">
+                <button id="yes" class="solid"></button
+                ><button id="no" class="border"></button>
+              </div>
+            </div>
+          </article>
+        </section>
+        <section id="reason" tabindex="-1" hidden></section>
+        <section id="review" tabindex="-1"></section>
+      </div>
+    </main>
+    <footer class="wrap">
+      <span>Built with Savant 1.4 and Snap 1.3 &nbsp; / &nbsp; <a href="https://github.com/0xStruct/hindsight">Source code ↗</a></span
+      ><a
+        href="https://ieg.worldbankgroup.org/page/ieg-data-world-bank-project-lessons"
+        target="_blank"
+        rel="noopener"
+        >World Bank Project Lessons · CC BY 4.0 ↗</a
+      >
+    </footer>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <div class="row dialogHead">
+        <h2 id="dialogTitle"></h2>
+        <button aria-label="Close" id="close"></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <noscript>Enable JavaScript to use the interactive review.</noscript>
+  </body>
+</html>
